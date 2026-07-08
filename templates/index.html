@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fiber Video Controller</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</head>
+
+<body>
+
+    <!-- ================= Header ================= -->
+
+    <header>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='NakayamaLogo.png') }}" alt="Nakayama Logo">
+        </div>
+
+        <div class="title">
+            Fiber Video Controller
+        </div>
+
+    </header>
+
+    <!-- ================= Main ================= -->
+
+    <div class="container">
+
+        <!-- System Status -->
+
+        <div class="card">
+
+            <h2>System Status</h2>
+
+            <div class="status-grid">
+
+                <div class="status-item">
+
+                    <div class="status-title">
+                        Streaming Status
+                    </div>
+
+                    <div class="status-value">
+                        {{ status }}
+                    </div>
+
+                </div>
+
+                <div class="status-item">
+
+                    <div class="status-title">
+                        Camera Status
+                    </div>
+
+                    <div class="status-value running">
+                        {{ camera_status }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Control Panel -->
+
+        <div class="card">
+
+            <h2>System Control</h2>
+
+            <div class="button-group">
+
+                <a href="/start" onclick="return confirmStart();">
+
+                    <button class="start">
+                        START SYSTEM
+                    </button>
+
+                </a>
+
+                <a href="/stop" onclick="return confirmStop();">
+
+                    <button class="stop">
+                        STOP SYSTEM
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- RTSP Information -->
+
+        <div class="card">
+
+            <h2>RTSP Stream</h2>
+
+            <div class="rtsp">
+
+                rtsp://192.168.10.2:8554/front
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= Footer ================= -->
+
+    <footer>
+
+        Fiber Video Streaming System Version 1.0 byHabibie
+
+    </footer>
+
+</body>
+
+</html>
