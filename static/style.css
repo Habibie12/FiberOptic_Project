@@ -208,22 +208,64 @@ button{
 }
 
 /* =====================================
-   RTSP
+   WebRTC Viewer
 ===================================== */
 
-.rtsp{
-
-    background:#eee;
-
-    padding:15px;
-
-    border-radius:8px;
-
-    font-family:monospace;
-
-    font-size:17px;
+.stream-panel {
 
     margin-top:15px;
+
+}
+
+.stream-meta {
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:12px;
+
+    color:#555;
+
+    flex-wrap:wrap;
+
+}
+
+.stream-meta a {
+
+    color:#c8102e;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+}
+
+.stream-meta a:hover {
+
+    text-decoration:underline;
+
+}
+
+#webrtcFrame {
+
+    width:100%;
+
+    min-height:520px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    background:#000;
+
+    opacity:0.9;
+
+    transition:opacity 0.25s ease;
 
 }
 

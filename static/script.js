@@ -20,3 +20,20 @@ function confirmStop() {
 
     return true;
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const frame = document.getElementById("webrtcFrame");
+
+    if (!frame) {
+        return;
+    }
+
+    frame.addEventListener("load", () => {
+        frame.style.opacity = "1";
+    });
+
+    frame.addEventListener("error", () => {
+        frame.style.opacity = "0.7";
+    });
+});

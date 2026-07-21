@@ -3,6 +3,7 @@
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 source "$PROJECT_DIR/configs/system.conf"
+STREAM_HOST="${JETSON_IP:-${PI_IP}}"
 
 echo "========================================"
 echo " Fiber Video Streaming System v1.0"
@@ -50,6 +51,7 @@ if pgrep -f ffmpeg > /dev/null; then
 else
     echo "Starting Front Camera..."
     "$PROJECT_DIR/scripts/start_camera_front.sh" &
+    # "$PROJECT_DIR/scripts/start_camera_front_jetson_hw.sh" &
     sleep 2
 fi
 
@@ -63,7 +65,14 @@ echo "[4/4] System Ready"
 
 echo
 echo "Front Camera:"
-echo "rtsp://${PI_IP}:${RTSP_PORT}/${FRONT_STREAM_NAME}"
+echo "  RTSP  : rtsp://${STREAM_HOST}:${RTSP_PORT}/${FRONT_STREAM_NAME}"
+echo "  WebRTC: http://${STREAM_HOST}:${WEBRTC_PORT}/${FRONT_STREAM_NAME}"
 echo
-echo "Open VLC to view the stream."
+echo "Primary viewer:"
+echo "  Browser WebRTC: http://${STREAM_HOST}:${WEBRTC_PORT}/${FRONT_STREAM_NAME}"
+echo "  Open the app page in your browser to watch the stream."
+echo
+echo "Optional Jetson hardware encoder test:"
+echo "  Stop the current ffmpeg camera process, then run:"
+echo "     bash scripts/start_camera_front_jetson_hw.sh"
 echo "========================================"

@@ -9,7 +9,7 @@
     <title>Fiber Video Controller</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 
 </head>
 
@@ -97,15 +97,25 @@
 
         </div>
 
-        <!-- RTSP Information -->
+        <!-- WebRTC Viewer -->
 
         <div class="card">
 
-            <h2>RTSP Stream</h2>
+            <h2>Live WebRTC Stream</h2>
 
-            <div class="rtsp">
+            <div class="stream-panel">
 
-                rtsp://192.168.10.2:8554/front
+                <div class="stream-meta">
+
+                    <div>
+                        Streaming over WebRTC for lower latency and a cleaner browser experience.
+                    </div>
+
+                    <a href="{{ webrtc_url }}" target="_blank" rel="noopener">Open in new tab</a>
+
+                </div>
+
+                <iframe id="webrtcFrame" src="{{ webrtc_url }}" title="Live WebRTC stream"></iframe>
 
             </div>
 

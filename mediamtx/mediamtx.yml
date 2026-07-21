@@ -25,7 +25,9 @@ readTimeout: 10s
 writeTimeout: 10s
 # Size of the queue of outgoing packets.
 # A higher value allows to increase throughput, a lower value allows to save RAM.
-writeQueueSize: 512
+# Keep this small for live control/video. Large queues hide network or decoder
+# stalls by adding delay; a smaller queue drops/recovers instead of drifting.
+writeQueueSize: 64
 # Maximum size of outgoing UDP payloads.
 # It defaults to the maximum packet size on ethernet (1500) minus IPv6 and UDP headers (48).
 # This can be decreased to avoid fragmentation on networks with a low MTU.
@@ -245,7 +247,7 @@ playbackTrustedProxies: []
 # Enable the RTSP server, which allows to publish and read streams with the RTSP protocol.
 rtsp: true
 # Enabled RTSP transport protocols. The handshake is always performed with TCP.
-rtspTransports: [udp, multicast, tcp]
+rtspTransports: [udp, tcp]
 # Use secure protocol variants (RTSPS, SRTP, SRTCP).
 # Available values are "no", "strict", "optional".
 rtspEncryption: "no"
@@ -412,7 +414,7 @@ webrtcIPsFromInterfaces: true
 # An empty value means to use all available interfaces.
 webrtcIPsFromInterfacesList: []
 # Additional hosts or IPs to send to clients.
-webrtcAdditionalHosts: []
+webrtcAdditionalHosts: [192.168.10.2]
 # ICE servers. Needed only when local listeners can't be reached by clients.
 # STUN servers allow to obtain and share the public IP of the server.
 # TURN/TURNS servers force all traffic through them.

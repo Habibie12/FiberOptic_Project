@@ -1,4 +1,5 @@
-from flask import Flask, render_template, redirect
+from flask import Flask, render_template, redirect, request
+import os
 import time
 
 from control import start_system, stop_system
@@ -22,6 +23,10 @@ def home():
         camera_status = "🔴 Disconnected"
         camera_class = "stopped"
 
+    host_header = request.host.split(":")[0] if request.host else "192.168.10.2"
+    stream_host = os.environ.get("STREAM_HOST", host_header)
+    webrtc_url = f"http://{stream_host}:8889/front"
+
     return render_template(
 
         "index.html",
@@ -30,7 +35,9 @@ def home():
 
         camera_status=camera_status,
 
-        camera_class=camera_class
+        camera_class=camera_class,
+
+        webrtc_url=webrtc_url
 
     )
 
