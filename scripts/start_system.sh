@@ -20,8 +20,13 @@ if [ ! -e "$FRONT_CAMERA_DEVICE" ]; then
     echo "ERROR: Front camera not found!"
     exit 1
 fi
+if [ ! -e "$REAR_CAMERA_DEVICE" ]; then
+    echo "ERROR: Rear camera not found!"
+    exit 1
+fi
 
 echo "✓ Front Camera Found"
+echo "✓ Rear Camera Found"
 echo
 
 #############################################
@@ -44,9 +49,9 @@ echo
 # Check Camera Stream
 #############################################
 
-echo "[3/4] Checking Front Camera Stream..."
+echo "[3/5] Checking Front Camera Stream..."
 
-if pgrep -f ffmpeg > /dev/null; then
+if pgrep -f "start_camera_front.sh" > /dev/null; then
     echo "✓ Front Camera already streaming."
 else
     echo "Starting Front Camera..."
@@ -57,16 +62,32 @@ fi
 
 echo
 
+echo "[4/5] Checking Rear Camera Stream..."
+
+if pgrep -f "start_camera_rear.sh" > /dev/null; then
+    echo "✓ Rear Camera already streaming."
+else
+    echo "Starting Rear Camera..."
+    "$PROJECT_DIR/scripts/start_camera_rear.sh" &
+    sleep 2
+fi
+
+echo
+
 #############################################
 # Finish
 #############################################
 
-echo "[4/4] System Ready"
+echo "[5/5] System Ready"
 
 echo
 echo "Front Camera:"
 echo "  RTSP  : rtsp://${STREAM_HOST}:${RTSP_PORT}/${FRONT_STREAM_NAME}"
 echo "  WebRTC: http://${STREAM_HOST}:${WEBRTC_PORT}/${FRONT_STREAM_NAME}"
+echo
+echo "Rear Camera:"
+echo "  RTSP  : rtsp://${STREAM_HOST}:${RTSP_PORT}/${REAR_STREAM_NAME}"
+echo "  WebRTC: http://${STREAM_HOST}:${WEBRTC_PORT}/${REAR_STREAM_NAME}"
 echo
 echo "Primary viewer:"
 echo "  Browser WebRTC: http://${STREAM_HOST}:${WEBRTC_PORT}/${FRONT_STREAM_NAME}"

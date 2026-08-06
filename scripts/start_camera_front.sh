@@ -15,6 +15,19 @@ echo "========================================"
 
 VIDEO_GOP=$(awk "BEGIN { gop = int(${VIDEO_FPS} * ${VIDEO_GOP_SECONDS}); print gop < 1 ? 1 : gop }")
 
+echo "Waiting for MediaMTX on 127.0.0.1:${RTSP_PORT}..."
+for i in $(seq 1 20); do
+    if timeout 1 bash -c "</dev/tcp/127.0.0.1/${RTSP_PORT}" >/dev/null 2>&1; then
+        break
+    fi
+    sleep 1
+done
+
+if ! timeout 1 bash -c "</dev/tcp/127.0.0.1/${RTSP_PORT}" >/dev/null 2>&1; then
+    echo "ERROR: MediaMTX is not available on port ${RTSP_PORT}"
+    exit 1
+fi
+
 ffmpeg \
 -hide_banner \
 -fflags nobuffer \
